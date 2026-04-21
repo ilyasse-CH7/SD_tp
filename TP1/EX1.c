@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <stddef.h>
 
 
 typedef struct Element{
@@ -38,7 +37,7 @@ void LibererListe ( Element* list) {
 
 
 int main(void) {
-    Element * node = NULL ;
+    Element * liste = NULL ;
     int n , temp;
     printf("veuillez entrer le nombre de list \n");
     scanf("%d",&n);
@@ -47,15 +46,15 @@ int main(void) {
     for (int i = 0 ; i < n ; i++) {
         printf("entre donner de le node %d  ", i+1 );
         scanf("%d",&temp);
-        node = CreerElement( node , temp);
+        liste = CreerElement( liste , temp);
 
     }
 
-    int somme = SommeListe(node);
+    int somme = SommeListe(liste);
     printf("la somme est : %d",somme);
 
-    LibererListe(node);
-    node=NULL;
+    LibererListe(liste);
+    liste=NULL;
 
 
     return 0;
