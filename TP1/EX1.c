@@ -9,7 +9,7 @@ typedef struct Element{
 
 Element* CreerElement(Element * list , int data ) {
     Element * nouveau = malloc(sizeof(Element));
-    if (nouveau != NULL ) {
+    if (nouveau != nullptr ) {
         nouveau -> next = list ;
         nouveau -> data = data ;
     }
@@ -19,7 +19,7 @@ Element* CreerElement(Element * list , int data ) {
 int SommeListe ( Element* list) {
     int somme = 0;
 
-    while (list != NULL ) {
+    while (list != nullptr ) {
         somme += list->data;
         list = list->next;
     }
@@ -27,8 +27,8 @@ int SommeListe ( Element* list) {
 }
 
 void LibererListe ( Element* list) {
-    Element *p = list;
-    while (list != NULL) {
+    Element *p ;
+    while (list != nullptr) {
         p = list ;
         list = list->next;
         free(p);
@@ -37,7 +37,7 @@ void LibererListe ( Element* list) {
 
 
 int main(void) {
-    Element * liste = NULL ;
+    Element * liste = nullptr ;
     int n , temp;
     printf("veuillez entrer le nombre de list \n");
     scanf("%d",&n);
@@ -54,7 +54,7 @@ int main(void) {
     printf("la somme est : %d",somme);
 
     LibererListe(liste);
-    liste=NULL;
+    liste= nullptr;
 
 
     return 0;
